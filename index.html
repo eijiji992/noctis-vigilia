@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030405">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NOCTIS">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NOCTIS — Vigilia</title>
+<style>
+:root{color-scheme:dark;--red:#bd454b;--red2:#713238}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#030405;color:var(--red);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+body{min-height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#190d11 0%,#090709 43%,#030405 78%)}
+main{width:100%;height:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(22px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));position:relative;text-align:center}
+.sig{width:min(38vw,150px);height:auto;margin-bottom:clamp(20px,7vh,54px);opacity:.76;filter:drop-shadow(0 0 12px #9b303044)}
+.kicker{font-size:10px;letter-spacing:.42em;color:#805158;margin-bottom:18px}
+#time{font-size:clamp(5.2rem,22vw,9.5rem);font-weight:200;letter-spacing:-.085em;line-height:.95;font-variant-numeric:tabular-nums;color:#d05a60;text-shadow:0 0 26px #a52c3544}
+#date{margin-top:22px;color:#a4777b;font-size:clamp(12px,3.8vw,16px);letter-spacing:.17em;text-transform:uppercase}
+.rule{width:92px;height:1px;background:linear-gradient(90deg,transparent,var(--red2),transparent);margin:28px 0 18px}
+#status{font-size:9px;letter-spacing:.32em;color:#65474c}
+.controls{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+button{border:1px solid #553138;color:#a96a70;background:#10090c;border-radius:999px;padding:10px 15px;font-size:12px;letter-spacing:.04em}
+button:active{background:#291218}
+body.dim{background:radial-gradient(ellipse at 50% 42%,#0d080a 0%,#050405 52%,#020203 85%)}
+body.dim #time{color:#843d43;text-shadow:none}
+body.dim #date{color:#67484c}
+body.dim .sig{opacity:.42;filter:none}
+@media (orientation:landscape){main{flex-direction:row;gap:5vw}.sig{width:min(22vh,120px);margin:0}.clock{min-width:55vw}#time{font-size:min(19vw,24vh)}#date{margin-top:12px}.rule{margin:18px auto 12px}.controls{bottom:calc(10px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<main>
+<svg class="sig" viewBox="0 0 200 200" role="img" aria-label="Geometryczny sigil">
+<circle cx="100" cy="100" r="77" fill="none" stroke="#8c3d46" stroke-width="1.2"/>
+<circle cx="100" cy="100" r="65" fill="none" stroke="#65323a" stroke-width=".8" stroke-dasharray="2 7"/>
+<path d="M100 20 L100 180 M20 100 L180 100 M45 45 L155 155 M155 45 L45 155" stroke="#8c3d46" stroke-width="1" opacity=".8"/>
+<path d="M100 37 L132 100 L100 163 L68 100 Z M100 57 L119 100 L100 143 L81 100 Z" fill="none" stroke="#bd555c" stroke-width="1.4"/>
+<circle cx="100" cy="100" r="8" fill="none" stroke="#c45b62" stroke-width="1.2"/>
+<path d="M100 8 L106 20 L100 16 L94 20 Z M100 192 L106 180 L100 184 L94 180 Z M8 100 L20 94 L16 100 L20 106 Z M192 100 L180 94 L184 100 L180 106 Z" fill="#a34a52"/>
+</svg>
+<section class="clock">
+<div class="kicker">NOCTIS · VIGILIA</div>
+<div id="time">00:00</div>
+<div id="date"></div>
+<div class="rule"></div>
+<div id="status">CICHE CZUWANIE</div>
+</section>
+<div class="controls">
+<button id="dim">Przyciemnij</button>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('time').textContent=new Intl.DateTimeFormat('pl-PL',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);$('date').textContent=new Intl.DateTimeFormat('pl-PL',{weekday:'long',day:'numeric',month:'long'}).format(d)}
+tick();setInterval(tick,1000);
+$('dim').onclick=()=>{document.body.classList.toggle('dim');$('dim').textContent=document.body.classList.contains('dim')?'Rozjaśnij':'Przyciemnij'};
+</script>
+</body></html>
